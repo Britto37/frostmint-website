@@ -7,5 +7,6 @@ The website for Frostmint, at https://frostmint.in. Plain HTML, CSS and JavaScri
 - `app.js`: falling snow, parallax and the pause button
 - `favicon.svg`, `icon-512.png`, `apple-touch-icon.png`: the logo
 - `og.png`: the picture shown when the link is shared
+- `robots.txt`, `sitemap.xml`: help search engines find the page
 
 Visitors who ask their device for less motion see a still picture.

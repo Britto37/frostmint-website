@@ -1,0 +1,97 @@
+:root{color-scheme:light dark;
+--field:light-dark(#a9efd3,#06302a);--ink:light-dark(#06382f,#d5f8ea);
+--leaf:light-dark(#0c8a68,#2fb98f);--half:light-dark(#0a7457,#249d79);--frost:light-dark(#e9fff6,#d5f8ea);
+--hill1:light-dark(#7eddb9,#0a4439);--hill2:light-dark(#47bf97,#0e5a4a);--pine:light-dark(#0a6b51,#167a61);
+--blue:light-dark(#3d5afe,#2a3fd0);--foot:light-dark(#fff,#041f1b);--hill:max(240px,21vw)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--foot);color:var(--ink);font:18px/1.55 Roboto,"Segoe UI Variable Display","Segoe UI",-apple-system,Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}
+:focus-visible{outline:3px solid #ffb300;outline-offset:3px}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+.skip{position:absolute;left:-999px;z-index:9;background:#fff;color:#000;padding:12px}.skip:focus{left:12px;top:12px}
+
+/* Shared drawing colours */
+.l{fill:var(--leaf)}.h{fill:var(--half)}
+.v{fill:none;stroke:var(--frost);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.stem{fill:none;stroke:var(--half);stroke-width:5;stroke-linecap:round}
+.pine{fill:var(--pine)}.cap{fill:var(--frost)}.trunk{fill:light-dark(#06382f,#06302a)}
+.h1{fill:var(--hill1)}.h2{fill:var(--hill2)}.h3{fill:var(--blue)}
+
+/* Opening scene */
+.hero{--cut:var(--field);--x:0;--y:0;background:var(--field);position:relative;overflow:hidden;min-height:max(100svh,620px);display:flex;flex-direction:column}
+.flake{position:absolute;width:min(52vw,104svh,900px);right:max(-7vw,-90px);bottom:calc(var(--hill)*.34);overflow:visible;translate:calc(var(--x)*-14px) calc(var(--y)*-10px)}
+#snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.land{position:absolute;left:-2%;bottom:-2px;width:104%;height:var(--hill);overflow:visible;pointer-events:none}
+.far{translate:calc(var(--x)*-5px) 0}.mid{translate:calc(var(--x)*8px) 0}.near{translate:calc(var(--x)*18px) 0}
+.wall{fill:light-dark(#fff,#d5f8ea)}.wall2{fill:light-dark(#06382f,#041f1b)}.roof{fill:light-dark(#06382f,#041f1b)}.door{fill:var(--leaf)}
+.glow{fill:#ffb300}.pane{fill:none;stroke:#06382f;stroke-width:3}.smoke{fill:var(--frost)}
+.plane{position:absolute;left:46%;top:15%;width:190px;pointer-events:none}.plane svg{display:block;overflow:visible}
+.wing{fill:light-dark(#d8e0ff,#aeb9f5)}.trail{fill:none;stroke:var(--frost);stroke-width:3;stroke-linecap:round;stroke-dasharray:2 9}
+.top{position:relative;display:flex;align-items:center;gap:8px 28px;padding-block:18px}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:21px;letter-spacing:-.02em;color:inherit;text-decoration:none}
+.brand svg{width:38px;height:38px;transition:rotate .8s cubic-bezier(.3,1.4,.5,1)}.brand:hover svg{rotate:120deg}
+nav{display:flex;gap:4px;font-size:16px}
+nav a{color:inherit;text-decoration:none;padding:10px 16px;border-radius:99px}nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.lead{position:relative;margin-block:auto;padding-block:12px calc(var(--hill)*.72)}
+h1{font-size:clamp(50px,min(7.6vw,14svh),112px);line-height:.98;letter-spacing:-.05em;font-weight:750}
+h1 span{display:block}
+.lead p{margin-top:22px;font-size:21px}
+.go{display:inline-block;margin-top:28px;background:var(--ink);color:var(--field);font-weight:650;text-decoration:none;padding:15px 26px;border-radius:99px;transition:translate .25s}.go:hover{translate:0 -3px;text-decoration:underline;text-underline-offset:4px}
+
+/* Sift */
+.sift{background:var(--blue);color:#fff;position:relative;overflow:hidden}
+.product{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,min(480px,50%));gap:40px 60px;align-items:center;padding-block:40px 130px}
+.app{width:84px;height:80px;display:block;margin:0 0 24px -6px}
+.product h2{font-size:clamp(36px,5vw,60px);line-height:1.05;letter-spacing:-.035em;font-weight:700}
+.product p{margin-top:18px;font-size:19px;max-width:28em}
+.sift .go{background:#fff;color:#0b1a66}
+.sieve{width:100%;display:block;overflow:visible}
+.pill rect{fill:#fff}.pill text{fill:#0b1a66;font-size:25px;font-weight:700;letter-spacing:-.01em}.pill .sub{font-weight:500;font-size:21px}
+.p2 rect{fill:#c9d3ff}.p3 rect{fill:#ffb300}.p3 text{fill:#241a00}
+.drift{position:absolute;left:0;bottom:-1px;width:100%;height:90px}.drift path{fill:var(--foot)}
+
+footer{background:var(--foot);overflow:hidden}
+footer .wrap{padding-block:40px 24px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 40px}
+footer h2{font-size:clamp(28px,3.4vw,40px);line-height:1.1;letter-spacing:-.03em;font-weight:700}
+.mail{color:inherit;font-size:clamp(20px,2.4vw,28px);text-underline-offset:6px;text-decoration-thickness:2px;padding-block:8px}
+#motion{font:inherit;font-size:15px;color:inherit;background:none;border:1.5px solid currentColor;border-radius:99px;min-height:44px;padding:0 18px;cursor:pointer}
+.grove{display:block;width:100%;height:max(150px,12.5vw)}
+
+@media(max-width:760px){
+:root{--hill:230px}
+.hero{min-height:max(100svh,700px)}
+.flake{width:min(98vw,56svh);right:-24vw;bottom:120px}
+.plane{left:8%;top:47%;width:130px}
+.lead{margin-block:0;padding-block:32px 0}
+.brand{font-size:19px}nav a{padding:10px}nav{margin:0 -10px 0 auto}
+.product{grid-template-columns:minmax(0,1fr);gap:0;padding-block:32px 120px}.sieve{max-width:420px;margin:auto}
+footer .wrap{flex-direction:column;align-items:flex-start}}
+
+/* Movement. Everything above is the finished still picture. */
+@media(prefers-reduced-motion:no-preference){
+.spin{animation:spin 120s linear infinite}
+.petal{animation:unfurl 1.1s cubic-bezier(.3,1.5,.5,1) calc(var(--i)*.11s) backwards,breathe 5s ease-in-out calc(1.4s + var(--i)*.35s) infinite alternate}
+.sway{animation:sway 3.6s ease-in-out calc(var(--i)*-.9s) infinite alternate}.sway.slow{animation-duration:5.5s;--a:1.4deg}
+.smoke{animation:smoke 5.4s linear calc(var(--i,0)*-1.8s) infinite;transform-box:fill-box;transform-origin:center}
+.glow{animation:glow 3.7s ease-in-out infinite alternate}
+.plane{animation:fly 24s linear 1.2s infinite backwards}.plane svg{animation:bob 3.2s ease-in-out infinite alternate}
+h1 span,.lead p,.lead .go{animation:rise .8s cubic-bezier(.2,.9,.3,1) backwards}h1 span+span{animation-delay:.12s}.lead p{animation-delay:.26s}.lead .go{animation-delay:.38s}
+.fall{animation:fall 9s cubic-bezier(.5,0,.9,.6) calc(var(--i)*.42s) infinite both}
+.shake{animation:shake 9s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.pill{animation:sort 9s calc(var(--i)*.45s) infinite both;transform-origin:280px 240px}
+.app{animation:bob 2.6s ease-in-out infinite alternate}
+.off,.off *,.still .scene *{animation-play-state:paused!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#motion{display:none}.brand svg,.go{transition:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes unfurl{from{transform:scale(0) rotate(-70deg)}}
+@keyframes breathe{to{transform:scale(1.05) rotate(4deg)}}
+@keyframes sway{from{transform:rotate(calc(var(--a,4deg)*-1))}to{transform:rotate(var(--a,4deg))}}
+@keyframes smoke{0%{transform:scale(.3);opacity:0}15%{opacity:1}100%{transform:translate(46px,-92px) scale(2.2);opacity:0}}
+@keyframes glow{from{fill:#ffb300}to{fill:#ffd36b}}
+@keyframes fly{0%{transform:translate(-6vw,66vh) rotate(-34deg)}30%{transform:translate(4vw,24vh) rotate(-24deg)}50%{transform:translate(20vw,8vh) rotate(-6deg)}75%,100%{transform:translate(90vw,-14vh) rotate(-16deg)}}
+@keyframes bob{from{transform:translateY(-7px)}to{transform:translateY(7px)}}
+@keyframes rise{from{transform:translateY(36px);opacity:0}}
+@keyframes fall{0%{transform:translateY(-330px) rotate(-14deg);opacity:0}4%{opacity:1}19%{transform:translateY(calc(220px - var(--t,0px))) rotate(8deg);opacity:1}20%,100%{transform:translateY(200px) scale(.2);opacity:0}}
+@keyframes shake{0%,12%,46%,100%{transform:none}16%,24%,32%,40%{transform:translateX(-11px) rotate(-2.5deg)}20%,28%,36%,43%{transform:translateX(11px) rotate(2.5deg)}}
+@keyframes sort{0%,24%{transform:translateY(var(--d)) scale(.3);opacity:0;animation-timing-function:cubic-bezier(.5,0,.9,.5)}25%{transform:translateY(var(--d)) scale(.3);opacity:1;animation-timing-function:cubic-bezier(.5,0,.8,.6)}33%{transform:none;animation-timing-function:ease-out}36%{transform:translateY(-12px)}39%,88%{transform:none;opacity:1;animation-timing-function:ease-in}94%,100%{transform:translateX(90px);opacity:0}}
